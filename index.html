@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salim Watches — Timeless Elegance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   CSS CUSTOM PROPERTIES — THEME
+   ========================================================= */
+:root {
+  --ivory:   #f0edda;
+  --ivory2:  #e8e4cf;
+  --ivory3:  #ddd9c4;
+  --dark:    #1a1710;
+  --dark2:   #2c2a1f;
+  --dark3:   #3e3b2c;
+  --gold:    #8a7340;
+  --gold2:   #b09550;
+  --gold3:   #c9a84c;
+  --muted:   #6b6650;
+  --border:  rgba(138,115,64,.18);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+  --transition:   .4s cubic-bezier(.25,.8,.25,1);
+  --whatsapp: #25D366;
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--ivory);
+  color: var(--dark);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform .15s, width .3s, height .3s, opacity .3s;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform .08s, width .3s, height .3s, opacity .3s;
+  opacity: .45;
+}
+body:hover .cursor { opacity: 1; }
+
+/* Noise overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: .04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =========================================================
+   NAV
+   ========================================================= */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 4rem;
+  transition: background var(--transition), padding var(--transition), border-color var(--transition);
+}
+nav.scrolled {
+  background: rgba(240,237,218,.94);
+  backdrop-filter: blur(14px);
+  padding: 1rem 4rem;
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--dark);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.nav-logo span { font-style: italic; font-weight: 400; color: var(--gold2); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: .65rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+.nav-links a:hover { color: var(--dark); }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 8rem 4rem 6rem;
+  background: var(--ivory);
+}
+
+/* Subtle radial shadow at bottom */
+#hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 200px;
+  background: linear-gradient(to bottom, transparent, rgba(26,23,16,.04));
+  pointer-events: none;
+}
+
+/* Large faint 7 in the background */
+.hero-bg-num {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: clamp(18rem, 40vw, 38rem);
+  font-weight: 700;
+  color: var(--dark);
+  opacity: .04;
+  line-height: 1;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -.04em;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 920px;
+}
+
+.hero-eyebrow {
+  font-size: .6rem;
+  letter-spacing: .4em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  margin-bottom: 1.75rem;
+  opacity: 0;
+  animation: fadeUp .9s .3s forwards;
+}
+
+.hero-year-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  border: 1px solid var(--border);
+  padding: .4rem 1.2rem;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp .9s .45s forwards;
+}
+.hero-year-badge span {
+  font-size: .55rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-year-badge strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--gold2);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.5vw, 7rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--dark);
+  margin-bottom: 1.25rem;
+  opacity: 0;
+  animation: fadeUp 1s .6s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold2);
+}
+.hero-title .line-thin {
+  font-weight: 400;
+  display: block;
+}
+
+.hero-milestone {
+  font-size: .78rem;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: .06em;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp .9s .8s forwards;
+  line-height: 1.9;
+}
+.hero-milestone strong {
+  color: var(--dark);
+  font-weight: 500;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp .9s 1s forwards;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .9rem 2.4rem;
+  font-family: var(--font-body);
+  font-size: .6rem;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: none;
+  transition: all var(--transition);
+}
+.btn-primary {
+  background: var(--dark);
+  color: var(--ivory);
+  border-color: var(--dark);
+}
+.btn-primary:hover {
+  background: var(--dark2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(26,23,16,.2);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--dark);
+  border-color: rgba(26,23,16,.25);
+}
+.btn-ghost:hover {
+  border-color: var(--dark);
+  transform: translateY(-2px);
+}
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  opacity: 0;
+  animation: fadeUp .9s 1.4s forwards;
+}
+.scroll-hint span {
+  font-size: .5rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s infinite;
+}
+
+/* Decorative divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 5rem auto;
+  max-width: 320px;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.divider-icon { color: var(--gold); font-size: 1rem; flex-shrink: 0; }
+
+/* =========================================================
+   MARQUEE STRIP
+   ========================================================= */
+.marquee-strip {
+  background: var(--dark);
+  padding: .75rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  animation: marquee 22s linear infinite;
+}
+.marquee-track span {
+  font-size: .58rem;
+  font-weight: 500;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--ivory2);
+  padding: 0 2.5rem;
+}
+.marquee-sep { color: var(--gold3); opacity: .5; }
+
+/* =========================================================
+   SECTION COMMONS
+   ========================================================= */
+section { position: relative; z-index: 1; }
+
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-eyebrow {
+  font-size: .58rem;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  margin-bottom: .75rem;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 400;
+  color: var(--dark);
+  line-height: 1.1;
+}
+.section-title em { font-style: italic; color: var(--gold2); }
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+#about {
+  padding: 7rem 4rem;
+  background: var(--ivory2);
+}
+.about-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.about-text .section-header { text-align: left; margin-bottom: 2rem; }
+.about-body {
+  font-size: .82rem;
+  color: var(--muted);
+  line-height: 2;
+  margin-bottom: 1.5rem;
+}
+.about-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 500;
+  color: var(--dark);
+  line-height: 1;
+}
+.stat-label {
+  font-size: .58rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: .4rem;
+}
+.about-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.about-ring {
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.about-ring::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+.about-ring-text {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-style: italic;
+  color: var(--dark);
+  opacity: .12;
+}
+.about-badge {
+  position: absolute;
+  background: var(--dark);
+  color: var(--ivory);
+  font-size: .52rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: .5rem 1rem;
+  top: 24px; right: -10px;
+}
+
+/* =========================================================
+   CATALOGUE / GALLERY
+   ========================================================= */
+#collection { padding: 7rem 4rem; background: var(--ivory); }
+.collection-inner { max-width: 1300px; margin: 0 auto; }
+
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+}
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: .45rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: .58rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all var(--transition);
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: var(--ivory);
+}
+
+.watch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* Card */
+.watch-card {
+  background: var(--ivory2);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.watch-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(138,115,64,.35);
+  box-shadow: 0 24px 60px rgba(26,23,16,.12);
+}
+.card-img-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--ivory3);
+}
+.card-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .6s cubic-bezier(.25,.8,.25,1);
+  display: block;
+}
+.watch-card:hover .card-img-wrap img { transform: scale(1.06); }
+.card-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--ivory3);
+  color: var(--muted);
+}
+.card-placeholder svg { opacity: .25; margin-bottom: .5rem; }
+.card-placeholder span { font-size: .58rem; letter-spacing: .15em; text-transform: uppercase; opacity: .4; }
+.card-badge {
+  position: absolute;
+  top: 1rem; left: 1rem;
+  background: var(--dark);
+  color: var(--ivory);
+  font-size: .48rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: .25rem .75rem;
+}
+.card-badge.sold { background: var(--muted); }
+.card-body { padding: 1.5rem; }
+.card-brand {
+  font-size: .52rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  margin-bottom: .35rem;
+}
+.card-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--dark);
+  margin-bottom: .4rem;
+  line-height: 1.2;
+}
+.card-ref {
+  font-size: .6rem;
+  letter-spacing: .1em;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.card-price {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--dark);
+}
+.card-price .currency { font-size: .9rem; vertical-align: super; }
+.card-actions {
+  display: flex;
+  gap: .75rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.card-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .7rem 1rem;
+  font-family: var(--font-body);
+  font-size: .52rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: none;
+  transition: all var(--transition);
+}
+.card-btn-primary {
+  background: var(--dark);
+  color: var(--ivory);
+  border-color: var(--dark);
+}
+.card-btn-primary:hover { background: var(--dark2); }
+.card-btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--muted);
+}
+.card-btn-ghost:hover { border-color: var(--dark); color: var(--dark); }
+
+/* =========================================================
+   EXPERIENCE
+   ========================================================= */
+#experience {
+  background: var(--dark);
+  padding: 7rem 4rem;
+}
+#experience .section-title { color: var(--ivory); }
+#experience .section-eyebrow { color: var(--gold3); }
+.exp-inner { max-width: 1100px; margin: 0 auto; }
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  margin-top: 4rem;
+}
+.exp-card {
+  text-align: center;
+  padding: 3rem 2rem;
+  border: 1px solid rgba(240,237,218,.1);
+  transition: border-color var(--transition);
+}
+.exp-card:hover { border-color: rgba(201,168,76,.3); }
+.exp-icon { font-size: 2rem; margin-bottom: 1.5rem; display: block; }
+.exp-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--ivory);
+  margin-bottom: .75rem;
+}
+.exp-desc { font-size: .75rem; color: rgba(240,237,218,.5); line-height: 1.9; }
+
+/* =========================================================
+   CONTACT CTA
+   ========================================================= */
+#contact {
+  padding: 7rem 4rem;
+  text-align: center;
+  background: var(--ivory);
+  position: relative;
+  overflow: hidden;
+}
+.contact-inner { position: relative; max-width: 700px; margin: 0 auto; }
+.contact-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 400;
+  color: var(--dark);
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+}
+.contact-tagline em { font-style: italic; color: var(--gold2); }
+.contact-body {
+  font-size: .8rem;
+  color: var(--muted);
+  line-height: 2;
+  margin-bottom: 3rem;
+}
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  background: var(--whatsapp);
+  color: white;
+  padding: 1rem 2.8rem;
+  font-family: var(--font-body);
+  font-size: .65rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: none;
+  transition: all var(--transition);
+}
+.btn-whatsapp:hover {
+  background: #1db954;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 50px rgba(37,211,102,.25);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer {
+  background: var(--dark);
+  border-top: 1px solid rgba(240,237,218,.08);
+  padding: 3rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--ivory);
+}
+.footer-copy { font-size: .58rem; letter-spacing: .12em; color: rgba(240,237,218,.35); }
+.footer-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  text-decoration: none;
+  font-size: .58rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--whatsapp);
+  transition: color var(--transition);
+}
+.footer-wa:hover { color: #1db954; }
+
+/* =========================================================
+   KEYFRAMES
+   ========================================================= */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: .3; }
+  50%       { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  nav { padding: 1.2rem 1.5rem; }
+  nav.scrolled { padding: .9rem 1.5rem; }
+  .nav-links { display: none; }
+  #hero { padding: 7rem 1.5rem 5rem; }
+  #about, #collection, #experience, #contact { padding: 5rem 1.5rem; }
+  .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .about-visual { display: none; }
+  .exp-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .watch-grid { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  footer { flex-direction: column; text-align: center; padding: 2.5rem 1.5rem; }
+}
+@media (max-width: 540px) {
+  .watch-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ========================================================
+     NAV
+     ======================================================== -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">Salim <span>Watches</span></a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ========================================================
+     HERO
+     ======================================================== -->
+<section id="hero">
+  <div class="hero-bg-num">7</div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Curated Horology · Lagos & Beyond</p>
+
+    <div class="hero-year-badge">
+      <strong>VII</strong>
+      <span>Years of Trusted Trading</span>
+      <strong>·</strong>
+      <span>Est. 2018</span>
+    </div>
+
+    <h1 class="hero-title">
+      Seven Years of<br>
+      <em>Exceptional</em><br>
+      <span class="line-thin">Timepieces</span>
+    </h1>
+
+    <p class="hero-milestone">
+      Since 2018, <strong>Salim Watches</strong> has been the trusted name for collectors across Nigeria<br>
+      who know that a great watch is not bought — it is chosen.
+    </p>
+
+    <div class="hero-cta-group">
+      <a href="#collection" class="btn btn-primary">Explore Collection</a>
+      <a href="#contact" class="btn btn-ghost">Chat on WhatsApp</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ========================================================
+     MARQUEE
+     ======================================================== -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Rolex</span><span class="marquee-sep">◆</span>
+    <span>Patek Philippe</span><span class="marquee-sep">◆</span>
+    <span>Audemars Piguet</span><span class="marquee-sep">◆</span>
+    <span>Richard Mille</span><span class="marquee-sep">◆</span>
+    <span>Omega</span><span class="marquee-sep">◆</span>
+    <span>Hublot</span><span class="marquee-sep">◆</span>
+    <span>IWC</span><span class="marquee-sep">◆</span>
+    <span>Cartier</span><span class="marquee-sep">◆</span>
+    <span>Panerai</span><span class="marquee-sep">◆</span>
+    <span>Tag Heuer</span><span class="marquee-sep">◆</span>
+    <span>Rolex</span><span class="marquee-sep">◆</span>
+    <span>Patek Philippe</span><span class="marquee-sep">◆</span>
+    <span>Audemars Piguet</span><span class="marquee-sep">◆</span>
+    <span>Richard Mille</span><span class="marquee-sep">◆</span>
+    <span>Omega</span><span class="marquee-sep">◆</span>
+    <span>Hublot</span><span class="marquee-sep">◆</span>
+    <span>IWC</span><span class="marquee-sep">◆</span>
+    <span>Cartier</span><span class="marquee-sep">◆</span>
+    <span>Panerai</span><span class="marquee-sep">◆</span>
+    <span>Tag Heuer</span><span class="marquee-sep">◆</span>
+  </div>
+</div>
+
+<!-- ========================================================
+     ABOUT
+     ======================================================== -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <div class="section-header">
+        <p class="section-eyebrow">Our Story</p>
+        <h2 class="section-title">A Decade's Worth<br>of <em>Precision</em></h2>
+      </div>
+      <p class="about-body">
+        Salim Watches was born from a deep reverence for mechanical artistry.
+        Every piece in our collection is hand-selected for authenticity, condition, and the story it tells.
+        We serve discerning collectors across Nigeria and the diaspora who refuse to compromise on quality.
+      </p>
+      <p class="about-body">
+        All transactions are handled personally via WhatsApp — because great timepieces deserve a conversation,
+        not just a checkout cart.
+      </p>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">7<span style="font-size:1.6rem;color:var(--gold2)">yrs</span></div>
+          <div class="stat-label">In Business</div>
+        </div>
+        <div>
+          <div class="stat-num">200<span style="font-size:1.6rem;color:var(--gold2)">+</span></div>
+          <div class="stat-label">Pieces Sold</div>
+        </div>
+        <div>
+          <div class="stat-num">100<span style="font-size:1rem;color:var(--gold2)">%</span></div>
+          <div class="stat-label">Authenticated</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-ring">
+        <div class="about-ring-text">SW</div>
+        <div class="about-badge">Est. 2018</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     COLLECTION / GALLERY
+     ======================================================== -->
+<section id="collection">
+  <div class="collection-inner">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">The Collection</p>
+      <h2 class="section-title">Find Your <em>Perfect</em> Watch</h2>
+    </div>
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="watch-grid" id="watchGrid"></div>
+  </div>
+</section>
+
+<!-- ========================================================
+     EXPERIENCE
+     ======================================================== -->
+<section id="experience">
+  <div class="exp-inner">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">The Salim Difference</p>
+      <h2 class="section-title">Why Collectors<br><em>Choose</em> Us</h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <span class="exp-icon">🔍</span>
+        <h3 class="exp-title">100% Authenticated</h3>
+        <p class="exp-desc">Every timepiece is rigorously verified for authenticity. We provide full documentation and provenance on request.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-icon">📦</span>
+        <h3 class="exp-title">Nationwide Delivery</h3>
+        <p class="exp-desc">Insured, discreet delivery across Nigeria. International shipping available. Your watch arrives exactly as you expect it.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-icon">💬</span>
+        <h3 class="exp-title">Personal Service</h3>
+        <p class="exp-desc">Speak directly with Salim on WhatsApp. No bots, no middlemen — just an honest conversation about your perfect watch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     WHATSAPP CTA
+     ======================================================== -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="divider"><div class="divider-icon">◆</div></div>
+    <h2 class="contact-tagline">Ready to Own<br>Something <em>Extraordinary?</em></h2>
+    <p class="contact-body">
+      Browse our collection, find your match, then reach out directly.
+      We'll handle authenticity, pricing, and delivery — personally, on WhatsApp.
+    </p>
+    <a href="https://wa.me/2348000000000?text=Hello%20Salim%2C%20I%20saw%20your%20collection%20and%20I'm%20interested%20in%20a%20watch."
+       class="btn-whatsapp" target="_blank" rel="noopener">
+      <span>💬</span>
+      Start a Conversation
+    </a>
+  </div>
+</section>
+
+<!-- ========================================================
+     FOOTER
+     ======================================================== -->
+<footer>
+  <div class="footer-logo">Salim Watches</div>
+  <p class="footer-copy">© 2025 Salim Watches · All rights reserved</p>
+  <a href="https://wa.me/2348000000000" class="footer-wa" target="_blank" rel="noopener">
+    💬 Chat on WhatsApp
+  </a>
+</footer>
+
+
+<!-- ============================================================
+  HOW TO UPDATE THE WATCH COLLECTION
+  ===================================
+  You DON'T need to know coding. Just scroll to the WATCHES array below
+  and follow the simple instructions. Each watch is a "block" between { }.
+
+  STEP 1 — Find the WATCHES array (look for "const WATCHES = [")
+  STEP 2 — Copy an existing watch block and paste it at the top or bottom
+  STEP 3 — Fill in the details (explained in each field below)
+  STEP 4 — Save the file and refresh the browser. Done!
+
+  IMPORTANT: Keep the commas between blocks. The last block has no comma.
+  ============================================================ -->
+
+<script>
+// ============================================================
+//  ✏️  SALIM WATCHES — COLLECTION DATA
+//  Edit only this section to update your watch listings.
+//
+//  YOUR WHATSAPP NUMBER: Change the number below (digits only, with country code)
+//  Example for Nigeria: 2348012345678
+// ============================================================
+
+const WHATSAPP_NUMBER = "2348000000000"; // ← PUT YOUR REAL NUMBER HERE
+
+// ============================================================
+//  WATCH LIST
+//  ──────────
+//  Each watch has these fields:
+//
+//  id       : Any unique number. Don't repeat.
+//  brand    : Brand name. e.g. "Rolex"
+//  name     : Model name. e.g. "Datejust 36"
+//  ref      : Reference number or short description. e.g. "Ref. 126234"
+//  price    : Number only (no commas or symbols). e.g. 4500000
+//  currency : "₦" for Naira, "$" for USD, "€" for Euro
+//  category : Used for the filter tabs. Use: "Men" "Women" "Limited" "Vintage"
+//  badge    : Optional label. Try "New" "Sold" "Hot" or leave it as ""
+//  image    : Direct URL to a watch photo. Paste any image link here.
+//             To upload your own: go to imgbb.com (free), upload, copy the direct link.
+//             Leave as "" to show a placeholder watch icon.
+//  desc     : Short description for the WhatsApp message when a customer enquires.
+// ============================================================
+
+const WATCHES = [
+  {
+    id: 1,
+    brand: "Rolex",
+    name: "Datejust 36",
+    ref: "Ref. 126234 · Steel & White Gold",
+    price: 9500000,
+    currency: "₦",
+    category: "Men",
+    badge: "New",
+    image: "",
+    desc: "Rolex Datejust 36 Ref. 126234 Steel & White Gold"
+  },
+  {
+    id: 2,
+    brand: "Audemars Piguet",
+    name: "Royal Oak 41mm",
+    ref: "Ref. 15500ST · Blue Dial",
+    price: 38000000,
+    currency: "₦",
+    category: "Men",
+    badge: "Hot",
+    image: "",
+    desc: "AP Royal Oak 41mm Blue Dial 15500ST"
+  },
+  {
+    id: 3,
+    brand: "Omega",
+    name: "Seamaster 300M",
+    ref: "Ref. 210.30.42 · Co-Axial",
+    price: 4200000,
+    currency: "₦",
+    category: "Men",
+    badge: "",
+    image: "",
+    desc: "Omega Seamaster 300M Co-Axial 42mm"
+  },
+  {
+    id: 4,
+    brand: "Cartier",
+    name: "Tank Française",
+    ref: "Small Model · Steel",
+    price: 5800000,
+    currency: "₦",
+    category: "Women",
+    badge: "New",
+    image: "",
+    desc: "Cartier Tank Française Small Model Steel"
+  },
+  {
+    id: 5,
+    brand: "Patek Philippe",
+    name: "Calatrava 5196",
+    ref: "Ref. 5196G · White Gold",
+    price: 55000000,
+    currency: "₦",
+    category: "Men",
+    badge: "",
+    image: "",
+    desc: "Patek Philippe Calatrava 5196G White Gold"
+  },
+  {
+    id: 6,
+    brand: "Hublot",
+    name: "Big Bang Unico",
+    ref: "Ref. 441.CM.1771 · Carbon",
+    price: 22000000,
+    currency: "₦",
+    category: "Limited",
+    badge: "Limited",
+    image: "",
+    desc: "Hublot Big Bang Unico Carbon Ref. 441.CM"
+  },
+  {
+    id: 7,
+    brand: "Rolex",
+    name: "Submariner Date",
+    ref: "Ref. 126610LN · Black",
+    price: 16500000,
+    currency: "₦",
+    category: "Men",
+    badge: "Sold",
+    image: "",
+    desc: "Rolex Submariner Date 126610LN Black"
+  },
+  {
+    id: 8,
+    brand: "IWC",
+    name: "Portugieser Chrono",
+    ref: "Ref. IW371601 · Steel",
+    price: 8900000,
+    currency: "₦",
+    category: "Vintage",
+    badge: "",
+    image: "",
+    desc: "IWC Portugieser Chronograph IW371601"
+  },
+];
+
+// ============================================================
+//  BELOW THIS LINE: DON'T EDIT
+// ============================================================
+
+function buildWhatsAppLink(watch) {
+  const msg = encodeURIComponent(
+    `Hello Salim, I'm interested in the *${watch.brand} ${watch.name}* (${watch.desc}). Can you share more details and availability?`
+  );
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+}
+
+const categories = ["All", ...new Set(WATCHES.map(w => w.category))];
+const filterBar = document.getElementById("filterBar");
+let activeFilter = "All";
+
+function renderFilter() {
+  filterBar.innerHTML = "";
+  categories.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "filter-btn" + (cat === activeFilter ? " active" : "");
+    btn.textContent = cat;
+    btn.addEventListener("click", () => {
+      activeFilter = cat;
+      renderFilter();
+      renderGrid();
+    });
+    filterBar.appendChild(btn);
+  });
+}
+
+const placeholderSVG = `
+  <div class="card-placeholder">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="28" stroke="#8a7340" stroke-width="1.5"/>
+      <circle cx="32" cy="32" r="20" stroke="#8a7340" stroke-width="1"/>
+      <line x1="32" y1="14" x2="32" y2="32" stroke="#8a7340" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="32" y1="32" x2="42" y2="32" stroke="#8a7340" stroke-width="1" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="2" fill="#8a7340"/>
+    </svg>
+    <span>Image Coming Soon</span>
+  </div>`;
+
+function renderGrid() {
+  const grid = document.getElementById("watchGrid");
+  const filtered = activeFilter === "All" ? WATCHES : WATCHES.filter(w => w.category === activeFilter);
+  grid.innerHTML = "";
+  filtered.forEach((watch, i) => {
+    const isSold = watch.badge?.toLowerCase() === "sold";
+    const card = document.createElement("div");
+    card.className = "watch-card reveal";
+    card.style.transitionDelay = `${i * 0.07}s`;
+    card.innerHTML = `
+      <div class="card-img-wrap">
+        ${watch.image
+          ? `<img src="${watch.image}" alt="${watch.brand} ${watch.name}" loading="lazy" onerror="this.parentNode.innerHTML='${placeholderSVG.replace(/"/g,"'")}'">`
+          : placeholderSVG}
+        ${watch.badge ? `<div class="card-badge${isSold ? " sold" : ""}">${watch.badge}</div>` : ""}
+      </div>
+      <div class="card-body">
+        <div class="card-brand">${watch.brand}</div>
+        <div class="card-name">${watch.name}</div>
+        <div class="card-ref">${watch.ref}</div>
+        <div class="card-price"><span class="currency">${watch.currency}</span>${(watch.price / 1000000).toFixed(1)}M</div>
+        <div class="card-actions">
+          ${isSold
+            ? `<span class="card-btn card-btn-ghost" style="opacity:.4;pointer-events:none;flex:1;text-align:center">Sold</span>`
+            : `<a href="${buildWhatsAppLink(watch)}" class="card-btn card-btn-primary" target="_blank" rel="noopener">💬 Enquire</a>
+               <a href="${buildWhatsAppLink(watch)}" class="card-btn card-btn-ghost" target="_blank" rel="noopener">Details</a>`}
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+  setTimeout(() => {
+    document.querySelectorAll(".reveal").forEach(el => {
+      if (isInView(el)) el.classList.add("visible");
+    });
+  }, 50);
+}
+
+function isInView(el) {
+  return el.getBoundingClientRect().top < window.innerHeight - 60;
+}
+function onScroll() {
+  document.querySelectorAll(".reveal").forEach(el => {
+    if (isInView(el)) el.classList.add("visible");
+  });
+  document.getElementById("mainNav").classList.toggle("scrolled", window.scrollY > 60);
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+
+const cursor = document.getElementById("cursor");
+const ring = document.getElementById("cursorRing");
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
+(function animCursor() {
+  cursor.style.left = mx + "px"; cursor.style.top = my + "px";
+  rx += (mx - rx) * .12; ry += (my - ry) * .12;
+  ring.style.left = rx + "px"; ring.style.top = ry + "px";
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll("a, button").forEach(el => {
+  el.addEventListener("mouseenter", () => { cursor.style.width = "18px"; cursor.style.height = "18px"; ring.style.width = "52px"; ring.style.height = "52px"; });
+  el.addEventListener("mouseleave", () => { cursor.style.width = "10px"; cursor.style.height = "10px"; ring.style.width = "36px"; ring.style.height = "36px"; });
+});
+
+renderFilter();
+renderGrid();
+onScroll();
+</script>
+</body>
+</html>
